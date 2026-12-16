@@ -22,6 +22,7 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 ap = argparse.ArgumentParser()
 ap.add_argument("--trc", required=True)
 ap.add_argument("--out", required=True)
+ap.add_argument("--take", help="NLA track / action name (e.g. Trial_2); default: first track")
 args = ap.parse_args(argv)
 
 # same reader as 03_retarget_blender.py (TRC Y-up -> Z-up)
@@ -33,8 +34,13 @@ A = np.array(rows).reshape(len(rows), len(labels), 3)[:, :, [2, 0, 1]]
 P = {lab: A[:, i] for i, lab in enumerate(labels)}
 
 arm = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
-act = arm.animation_data.nla_tracks[0].strips[0].action if not arm.animation_data.action else arm.animation_data.action
+if args.take:
+    act = bpy.data.actions[args.take]
+else:
+    act = arm.animation_data.nla_tracks[0].strips[0].action if not arm.animation_data.action else arm.animation_data.action
 arm.animation_data.action = act
+if hasattr(arm.animation_data, "action_slot") and len(getattr(act, "slots", [])):
+    arm.animation_data.action_slot = act.slots[0]   # Blender 4.4+ slotted actions
 for t in arm.animation_data.nla_tracks:
     t.mute = True
 

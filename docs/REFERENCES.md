@@ -19,6 +19,13 @@
 - **SplatTransform / SOG** (PlayCanvas) — splat filtering, merge-based decimation, SOG compression. https://github.com/playcanvas/splat-transform
 - **GDGS** (ReconWorldLab) — Gaussian splatting for Godot 4, Raster backend. https://github.com/ReconWorldLab/godot-gaussian-splatting
 
+## Software
+- Blender 5.3 (glTF 2.0 / FBX exporters, NLA) — https://www.blender.org
+- Godot Engine 4.8 — https://godotengine.org
+- three.js r181 — https://threejs.org · WebXR Device API (W3C)
+- Vite 7 — https://vite.dev
+- RTMLib — https://github.com/Tau-J/rtmlib · ONNX Runtime — https://onnxruntime.ai
+
 ## Assets
 - Scene: *Capitoline Museum Courtyard* by David Fletcher — https://superspl.at/scene/5ab604fa — CC BY 4.0
 - Mannequin: *Y Bot* — Mixamo (Adobe)

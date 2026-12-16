@@ -1,0 +1,42 @@
+{
+  "trial": "Trial_2",
+  "fps": 25.0,
+  "n_frames": 249,
+  "pose2sim_timing": {
+    "seconds_2d": 1557,
+    "fps_per_camera": 0.9595375722543352,
+    "fps_multiview_frame": 0.1599229287090559
+  },
+  "rows": [
+    {
+      "method": "Pose2Sim 6-cam (reference)",
+      "detect_%": 100.0,
+      "bone_cv_%": {
+        "thigh": 11.102178986405526,
+        "shank": 4.282009000643455,
+        "upper arm": 8.481237765122161,
+        "forearm": 9.755937340989597,
+        "mean": 8.405340773290185
+      },
+      "jitter_m_s2": 7.16072492433087,
+      "pa_mpjpe_mm": 0.0,
+      "r_mpjpe_mm": 0.0,
+      "fps": 0.1599229287090559
+    },
+    {
+      "method": "Retargeted Y Bot (Blender)",
+      "detect_%": 100.0,
+      "bone_cv_%": {
+        "thigh": 1.1876469892379213e-05,
+        "shank": 1.6415372136113003e-05,
+        "upper arm": 1.512200154912446e-05,
+        "forearm": 1.546526775239078e-05,
+        "mean": 1.4719777832501865e-05
+      },
+      "jitter_m_s2": 6.012710325638692,
+      "pa_mpjpe_mm": 34.399349000930066,
+      "r_mpjpe_mm": 47.8843939070145,
+      "fps": null
+    }
+  ]
+}
