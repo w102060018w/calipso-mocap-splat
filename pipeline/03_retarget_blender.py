@@ -334,8 +334,10 @@ bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", export_animati
                           export_frame_range=False, export_yup=True, export_apply=False)
 print(f"[retarget] wrote {out}")
 if args.fbx:
+    # one FBX take per NLA track (= per mocap take); "all actions" would also export the
+    # Mixamo default clip that comes with the imported Y Bot
     bpy.ops.export_scene.fbx(filepath=str(Path(args.fbx).resolve()), bake_anim=True,
-                             bake_anim_use_all_actions=True, bake_anim_use_nla_strips=False, add_leaf_bones=False)
+                             bake_anim_use_all_actions=False, bake_anim_use_nla_strips=True, add_leaf_bones=False)
     print(f"[retarget] wrote {args.fbx}")
 if args.blend:
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(args.blend).resolve()))

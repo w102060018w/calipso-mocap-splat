@@ -2,17 +2,14 @@
 
 A dancer recorded by 6 synchronised Qualisys Miqus video cameras is reconstructed in 3D with
 **Pose2Sim**, retargeted onto a **Mixamo Y Bot** mannequin in **Blender**, and placed in a
-**3D Gaussian Splatting** scan of the Capitoline Museum courtyard (Rome). The result ships as
+**3D Gaussian Splatting** scan of the Capitoline Museum courtyard (Rome). The result ships in two versions:
 
 | | Stack | Where |
 |---|---|---|
-| **Web** (desktop, mobile, WebXR) | three.js r181 + Spark 2 (splats) | <https://htart.fr/calipso-mocap-splat/> (GitHub Pages) |
+| **Web** (desktop, mobile, WebXR) | three.js r181 + Spark 2 (splats) | <https://w102060018w.github.io/calipso-mocap-splat/> (GitHub Pages). You will be redirected automatically to <https://htart.fr/calipso-mocap-splat/>, because my github.io site has used a custom domain since 2019. |
 | **Desktop** (macOS, universal) | Godot 4.8 + GDGS 3.3 (splats) | [GitHub Releases](https://github.com/w102060018w/calipso-mocap-splat/releases): `CALIPSO-Mocap-Splat-macOS.zip` |
 
-Both share the same assets and the same placement/lighting file (`web/public/assets/scene.json`).
-Controls: drag = orbit · right/middle-drag (or two fingers) = pan · wheel/pinch = zoom ·
-**Play/Pause** button or <kbd>Space</kbd> · take selector (Trial 1 / Trial 2) · ⟲ reset view.
-In VR (WebXR), the controller trigger toggles playback.
+Both versions share the same assets and the same placement/lighting file (`web/public/assets/scene.json`).
 
 > *Résumé (FR)* — Capture sans marqueurs à 6 caméras traitée avec Pose2Sim (RTMPose, triangulation,
 > filtre de Butterworth, augmentation de marqueurs), retargeting sur un mannequin Mixamo dans Blender
@@ -21,6 +18,37 @@ In VR (WebXR), the controller trigger toggles playback.
 > (Godot 4 + GDGS). Les choix techniques, contournements et limites sont documentés ci-dessous.
 
 ---
+
+## How to use / check the deliverables
+
+### 1. Web experience — nothing to install
+
+1. Open <https://htart.fr/calipso-mocap-splat/> in a desktop or mobile browser (Chrome, Safari, Firefox,
+   Edge). The scene is ~21 MB, so the first load takes a few seconds.
+2. Press **▶ Play** (or <kbd>Space</kbd>) to start / pause the dance; drag the timeline to scrub.
+3. Switch between the two recorded takes with the selector (**Trial 1**: standing, **Trial 2**: floor work).
+4. Move around: drag = orbit · right/middle-drag or two fingers = pan · wheel/pinch = zoom ·
+   **⟲** = back to the initial view · **ⓘ** = About panel with credits and links.
+5. (Optional) **VR**: open the same address in the browser of a WebXR headset (e.g. Meta Quest). An **Enter VR**
+   button appears; the controller trigger toggles playback. (The button only appears on devices that
+   support WebXR VR.)
+
+### 2. Desktop application (macOS) — the zip in the Release *is* the app
+
+1. Download `CALIPSO-Mocap-Splat-macOS.zip` from
+   [Releases](https://github.com/w102060018w/calipso-mocap-splat/releases) (246 MB) and double-click it
+   to unzip. You get **`CALIPSO-Mocap-Splat.app`** (Godot 4.8 + GDGS; runs natively on Apple silicon and
+   Intel Macs, macOS 11 or later).
+2. First launch: the app is not notarised, so **right-click → Open → Open** (or run
+   `xattr -dr com.apple.quarantine CALIPSO-Mocap-Splat.app` in Terminal). Later launches: double-click.
+3. Same controls as the web version: **Play/Pause** button or <kbd>Space</kbd>, timeline, take selector,
+   **⟲ View**, mouse/trackpad orbit · pan · zoom.
+
+### 3. Mannequin animation files
+
+The same Release ships the animated mannequin on its own — `calipso_ybot_trial1_trial2.fbx` and
+`calipso_ybot_trial1_trial2.glb` (Y Bot, two takes `Trial_1` / `Trial_2`, 249 frames @ 25 fps each) — for
+use in any DCC tool or engine (Blender, Maya, Unity, Unreal…).
 
 ## Pipeline
 
@@ -68,50 +96,6 @@ data/  tools/  assets/raw/   (git-ignored) working data, downloaded models, Y Bo
 
 `desktop/godot/assets/{scene.json,scene.sog,mocap.glb}` are symlinks to `web/public/assets/` — one
 source of truth for both apps.
-
-## Reproduce
-
-Requirements: macOS (tested on Apple M5, 16 GB, no NVIDIA GPU), conda/miniconda, Blender ≥ 4.4
-(tested 5.3.1), Godot 4.8 + macOS export templates, Node ≥ 20. The raw data is expected next to the repo:
-`../261210_Data_Exos/` (videos + calibration) and `../Capitoline Museum Courtyard/scene.ply`.
-Manual downloads: Y Bot from mixamo.com (FBX Binary, T-pose) → `assets/raw/ybot.fbx`; the scene PLY from
-superspl.at; RTMLib downloads its ONNX models on first run.
-
-```bash
-# 0. isolated Python env (inside the repo)
-conda create -y -p .venv python=3.11 && .venv/bin/pip install -r pipeline/env/requirements.txt
-
-# 1. Pose2Sim project (copies the data, renames videos cam_<serial>.avi, writes Trial configs)
-.venv/bin/python pipeline/01_prepare_project.py
-# 2. Pose2Sim: calibration → pose → association → triangulation → filtering → marker augmentation
-.venv/bin/python pipeline/02_run_pose2sim.py
-
-# 3. retarget both takes onto Y Bot (headless Blender) → GLB (+FBX, +.blend)
-/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P pipeline/03_retarget_blender.py -- \
-  --rig assets/raw/ybot.fbx \
-  --trc data/P2S/Trial_1/pose-3d/Trial_1_0-249_filt_butterworth.trc --name Trial_1 \
-  --trc data/P2S/Trial_2/pose-3d/Trial_2_0-249_filt_butterworth.trc --name Trial_2 \
-  --out web/public/assets/mocap.glb --fbx data/retarget/mocap.fbx --blend data/retarget/mocap.blend
-
-# 4. splat scene: floor analysis, web-ready SOG, local floor height under the dancer
-.venv/bin/python pipeline/04a_analyze_splat.py "../Capitoline Museum Courtyard/scene.ply"
-bash pipeline/04_prepare_splat.sh
-.venv/bin/python pipeline/04c_floor_map.py      # -> value for scene.json splat.position[1]
-
-# 5. share assets with Godot (symlinks)
-bash pipeline/05_link_assets.sh
-
-# web: dev server / production build
-cd web && npm ci && npm run dev        # http://localhost:5173
-npm run build                          # -> web/dist (deployed by .github/workflows/pages.yml)
-
-# desktop: run, or export the macOS app
-/Applications/Godot.app/Contents/MacOS/Godot --path desktop/godot
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path desktop/godot \
-  --export-release "macOS" "$PWD/desktop/godot/build/CALIPSO-Mocap-Splat.app"
-```
-
-Scripts never overwrite existing outputs (they skip or stop), so re-running is safe.
 
 ## Key technical decisions
 
@@ -180,3 +164,47 @@ Scripts never overwrite existing outputs (they skip or stop), so re-running is s
   vendored in `desktop/godot/addons/gdgs`).
 - Built with the help of Claude Code — what it did and how it was checked is in
   [docs/AI_USAGE.md](docs/AI_USAGE.md).
+
+## Reproduce
+
+Requirements: macOS (tested on Apple M5, 16 GB, no NVIDIA GPU), conda/miniconda, Blender ≥ 4.4
+(tested 5.3.1), Godot 4.8 + macOS export templates, Node ≥ 20. The raw data is expected next to the repo:
+`../261210_Data_Exos/` (videos + calibration) and `../Capitoline Museum Courtyard/scene.ply`.
+Manual downloads: Y Bot from mixamo.com (FBX Binary, T-pose) → `assets/raw/ybot.fbx`; the scene PLY from
+superspl.at; RTMLib downloads its ONNX models on first run.
+
+```bash
+# 0. isolated Python env (inside the repo)
+conda create -y -p .venv python=3.11 && .venv/bin/pip install -r pipeline/env/requirements.txt
+
+# 1. Pose2Sim project (copies the data, renames videos cam_<serial>.avi, writes Trial configs)
+.venv/bin/python pipeline/01_prepare_project.py
+# 2. Pose2Sim: calibration → pose → association → triangulation → filtering → marker augmentation
+.venv/bin/python pipeline/02_run_pose2sim.py
+
+# 3. retarget both takes onto Y Bot (headless Blender) → GLB (+FBX, +.blend)
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P pipeline/03_retarget_blender.py -- \
+  --rig assets/raw/ybot.fbx \
+  --trc data/P2S/Trial_1/pose-3d/Trial_1_0-249_filt_butterworth.trc --name Trial_1 \
+  --trc data/P2S/Trial_2/pose-3d/Trial_2_0-249_filt_butterworth.trc --name Trial_2 \
+  --out web/public/assets/mocap.glb --fbx data/retarget/mocap.fbx --blend data/retarget/mocap.blend
+
+# 4. splat scene: floor analysis, web-ready SOG, local floor height under the dancer
+.venv/bin/python pipeline/04a_analyze_splat.py "../Capitoline Museum Courtyard/scene.ply"
+bash pipeline/04_prepare_splat.sh
+.venv/bin/python pipeline/04c_floor_map.py      # -> value for scene.json splat.position[1]
+
+# 5. share assets with Godot (symlinks)
+bash pipeline/05_link_assets.sh
+
+# web: dev server / production build
+cd web && npm ci && npm run dev        # http://localhost:5173
+npm run build                          # -> web/dist (deployed by .github/workflows/pages.yml)
+
+# desktop: run, or export the macOS app
+/Applications/Godot.app/Contents/MacOS/Godot --path desktop/godot
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path desktop/godot \
+  --export-release "macOS" "$PWD/desktop/godot/build/CALIPSO-Mocap-Splat.app"
+```
+
+Scripts never overwrite existing outputs (they skip or stop), so re-running is safe.

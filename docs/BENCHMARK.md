@@ -33,7 +33,7 @@ There is no marker ground truth for this markerless dataset, so the 6-camera Pos
 | 1 | Retargeted Y Bot (Blender) | 100 | **0.0** | **8.6** | 44 | 66 | – |
 | 2 (floor work) | Pose2Sim 6-cam, Butterworth 6 Hz (reference) | 100 | 8.4 | 7.2 | 0 | 0 | 0.16 fps* |
 | 2 | Retargeted Y Bot (Blender) | 100 | **0.0** | **6.0** | 34 | 48 | – |
-| 1, 2 | Apple Vision 3D, single camera | *pending* | | | | | |
+| 1, 2 | Apple Vision 3D, single camera | *[TBD] pending* | | | | | |
 
 \* one "frame" = 6 synchronised images; CPU ONNX runtime, ~26 min per 10 s trial.
 
@@ -51,7 +51,7 @@ Reading
 * Pose2Sim triangulation quality: mean reprojection error 8.6 px ≈ 21.9 mm (T1) and 8.8 px ≈ 22.4 mm (T2);
   cost: ~26 min of CPU pose estimation per 10 s trial (6 × 250 frames).
 
-## Apple Vision column — status and how to complete it
+## [TBD] Apple Vision column — status and how to complete it
 
 `benchmark/vision3d/main.swift` is a small CLI around `VNDetectHumanBodyPose3DRequest` (macOS 14+).
 It could not be run during development: inside the sandboxed agent session Vision failed to load its
