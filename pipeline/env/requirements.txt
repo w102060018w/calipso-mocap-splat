@@ -1,0 +1,7 @@
+# Python deps for the CALIPSO pipeline (installed into the repo-local env .venv/)
+pose2sim
+matplotlib
+numpy
+scipy
+pandas
+toml

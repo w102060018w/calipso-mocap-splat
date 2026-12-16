@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CALIPSO — Mocap in a Gaussian Splat</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="loading"><div class="spinner"></div><span id="loading-text">Loading scene…</span></div>
+
+  <div id="hud">
+    <button id="play" class="primary" disabled aria-label="Play">▶ Play</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" disabled aria-label="Timeline" />
+    <span id="time">0.00 s</span>
+    <select id="clip" disabled aria-label="Take"></select>
+    <button id="reset-cam" aria-label="Reset camera">⟲</button>
+    <button id="about-btn" aria-label="About">ⓘ</button>
+  </div>
+
+  <aside id="about" hidden>
+    <button id="about-close" aria-label="Close">✕</button>
+    <h2>Motion capture in a virtual set</h2>
+    <p>6-camera markerless capture (Qualisys Miqus) → <b>Pose2Sim</b> (RTMPose, triangulation, Butterworth
+      filtering, marker augmentation) → retargeted in <b>Blender</b> onto a Mixamo mannequin → placed in a
+      <b>3D Gaussian Splatting</b> scene rendered with <b>three.js + Spark</b>.</p>
+    <p><b>Controls</b> — drag: orbit · right-drag / two fingers: pan · wheel / pinch: zoom · space: play/pause.
+      In VR, pull the trigger to play/pause.</p>
+    <p id="credits"></p>
+    <p><a id="repo-link" href="https://github.com/" target="_blank" rel="noopener">Source, pipeline & benchmark on GitHub</a></p>
+  </aside>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

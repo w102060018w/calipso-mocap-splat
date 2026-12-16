@@ -1,0 +1,35 @@
+{
+  "_comment": "Shared scene placement for web (three.js) and desktop (Godot). Y-up, metres, floor at y=0.",
+  "splat": {
+    "url": "assets/scene.sog",
+    "_note": "Source PLY is COLMAP-style (Y down). Rotate 180 deg about X, then lift so the RANSAC floor plane (y=-0.895 in source) lands on y=0.",
+    "rotation_euler_deg": [180, 0, 0],
+    "position": [0, -0.895, 0],
+    "scale": 1.0
+  },
+  "character": {
+    "url": "assets/mocap.glb",
+    "position": [3.0, 0.0, -2.0],
+    "rotation_y_deg": 0,
+    "scale": 1.0
+  },
+  "light": {
+    "sun_direction": [-0.4, -1.0, -0.3],
+    "sun_color": "#fff1dc",
+    "sun_intensity": 2.2,
+    "sky_color": "#dfe8f5",
+    "ground_color": "#8a7a66",
+    "hemi_intensity": 1.1,
+    "shadow_opacity": 0.38
+  },
+  "camera": {
+    "position": [6.5, 2.2, 3.0],
+    "target_offset": [0, 1.0, 0],
+    "fov": 50
+  },
+  "credits": {
+    "scene": "\"Capitoline Museum Courtyard\" by David Fletcher (superspl.at/scene/5ab604fa), CC BY 4.0",
+    "character": "Y Bot by Mixamo (Adobe)",
+    "mocap": "CALIPSO / Paris 8 — Qualisys Miqus 6-camera dataset, processed with Pose2Sim"
+  }
+}

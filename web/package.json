@@ -1,0 +1,19 @@
+{
+  "name": "calipso-mocap-splat-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "^2.1.0",
+    "three": "^0.181.0"
+  },
+  "devDependencies": {
+    "@playcanvas/splat-transform": "^2.5.2",
+    "vite": "^7.0.0"
+  }
+}
