@@ -2,10 +2,12 @@
   "_comment": "Shared scene placement for web (three.js) and desktop (Godot). Y-up, metres, floor at y=0.",
   "splat": {
     "url": "assets/scene.sog",
-    "_note": "Source PLY is COLMAP-style (Y down). Rotate 180 deg about X, then lift so the RANSAC floor plane (y=-0.895 in source) lands on y=0.",
+    "_note": "Source PLY is COLMAP-style (Y down). Rotate 180 deg about X; the global RANSAC floor sits at source y=-0.895, but the paved courtyard is dished (drains to the centre, up to -0.20 m), so the offset is set from the LOCAL floor under the dancer (median splat height within 1.5 m of the character = -0.156 m): -0.895 + 0.156 = -0.739. See pipeline/04c_floor_map.py.",
     "rotation_euler_deg": [180, 0, 0],
-    "position": [0, -0.895, 0],
-    "scale": 1.0
+    "position": [0, -0.739, 0],
+    "scale": 1.0,
+    "_gdgs_note": "Godot only: the GDGS importer recentres the splats on their centroid (gaussian_resource_builder.gd) and does not keep the offset. main.gd adds it back: node.position = position + R * gdgs_import_centre. Measured by desktop/godot/_probe_aabb.gd (raw SOG point minus GDGS point, identical for all points).",
+    "gdgs_import_centre": [-0.8324, -3.2516, -1.3438]
   },
   "character": {
     "url": "assets/mocap.glb",

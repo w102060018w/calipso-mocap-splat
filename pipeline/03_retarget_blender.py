@@ -15,7 +15,8 @@ Method ("two-vector frame alignment", no IK solver, no constraints):
   applied to the bone rest orientation. Bones keep their rest length -> no stretching/deformation.
   Root (Hips) also receives the translation of the mocap pelvis.
   Grounding: the global vertical offset is chosen so that the evaluated skinned mesh touches the
-  floor (Qualisys floor = z 0) during stance frames.
+  floor (Qualisys floor = z 0) during stance frames. Hand/finger vertices are ignored for this
+  (wrists are not driven, see _ground_mask).
 
 Coordinates: Pose2Sim TRC is Y-up obtained from Qualisys Z-up by (X,Y,Z)_trc = (Y,Z,X)_q.
 We convert back to Qualisys Z-up, which is also Blender's convention; the glTF exporter then
@@ -87,6 +88,24 @@ bpy.ops.import_scene.fbx(filepath=str(Path(args.rig).resolve()), automatic_bone_
 arm = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
 meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 bpy.context.view_layer.objects.active = arm
+
+
+def _ground_mask(m):
+    """Vertices allowed to define ground contact: everything except hands/fingers.
+    Wrists are not driven (Pose2Sim HALPE_26 has no hand keypoints), so the rig hand stays in line
+    with the forearm; when the dancer leans on a flat palm the rig hand points ~15 cm into the floor,
+    and using it for grounding would lift the whole take by that much."""
+    names = [g.name for g in m.vertex_groups]
+    keep = np.ones(len(m.data.vertices), bool)
+    for v in m.data.vertices:
+        if len(v.groups):
+            g = max(v.groups, key=lambda g: g.weight)
+            if "Hand" in names[g.group]:
+                keep[v.index] = False
+    return keep
+
+
+GROUND_MASK = {m.name: _ground_mask(m) for m in meshes}
 
 def bone_name(suffix):
     for b in arm.data.bones:
@@ -255,6 +274,9 @@ def mesh_min_z(frames):
             co = np.empty(len(me.vertices) * 3)
             me.vertices.foreach_get("co", co)
             co = co.reshape(-1, 3)
+            mask = GROUND_MASK[m.name]
+            if len(mask) == len(co):
+                co = co[mask]
             mw = np.array(ev.matrix_world)
             zz = (co @ mw[:3, :3].T + mw[:3, 3])[:, 2]
             z = min(z, zz.min())

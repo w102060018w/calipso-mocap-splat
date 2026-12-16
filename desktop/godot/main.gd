@@ -69,8 +69,11 @@ func _build_splat() -> void:
 	# correction to nodes that enter with an identity orientation.
 	var r := _v3(s.rotation_euler_deg)
 	node.rotation_degrees = r
-	node.position = _v3(s.position)
 	node.scale = Vector3.ONE * float(s.scale)
+	# GDGS stores the splats relative to their centroid; put that centroid back so the
+	# transform in scene.json means the same thing as in the web viewer (raw file coordinates).
+	var centre := _v3(s.gdgs_import_centre) if s.has("gdgs_import_centre") else Vector3.ZERO
+	node.position = _v3(s.position) + node.basis * centre
 	add_child(node)
 
 

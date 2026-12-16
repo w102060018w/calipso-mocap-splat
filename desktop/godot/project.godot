@@ -1,5 +1,10 @@
 ; Engine configuration file.
-; CALIPSO — mocap mannequin in a Gaussian splat scene (desktop build).
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
@@ -22,13 +27,10 @@ enabled=PackedStringArray("res://addons/gdgs/plugin.cfg")
 
 [gdgs]
 
-; Raster ("sticker") backend: splats go through Godot's standard transparent pass with a
-; hardware depth test against the opaque mannequin -> correct occlusion, no depth tuning.
 rendering/backend="Raster"
 
 [rendering]
 
-renderer/rendering_method="forward_plus"
-lights_and_shadows/directional_shadow/size=4096
+textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 anti_aliasing/quality/msaa_3d=2

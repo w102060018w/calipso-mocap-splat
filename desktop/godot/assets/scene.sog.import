@@ -1,0 +1,15 @@
+[remap]
+
+importer="gaussian.splat.importer"
+importer_version=5
+type="Resource"
+uid="uid://cd6ntcgcge65u"
+path="res://.godot/imported/scene.sog-27ee4d7ebf7283f08b830bd2cdd91610.res"
+
+[deps]
+
+source_file="res://assets/scene.sog"
+dest_files=["res://.godot/imported/scene.sog-27ee4d7ebf7283f08b830bd2cdd91610.res"]
+
+[params]
+
