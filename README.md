@@ -23,7 +23,7 @@ Both versions share the same assets and the same placement/lighting file (`web/p
 
 ### 1. Web experience — nothing to install
 
-1. Open <https://htart.fr/calipso-mocap-splat/> in a desktop or mobile browser (Chrome, Safari, Firefox,
+1. Open <https://w102060018w.github.io/calipso-mocap-splat/> in a desktop or mobile browser (Chrome, Safari, Firefox,
    Edge). The scene is ~21 MB, so the first load takes a few seconds.
 2. Press **▶ Play** (or <kbd>Space</kbd>) to start / pause the dance; drag the timeline to scrub.
 3. Switch between the two recorded takes with the selector (**Trial 1**: standing, **Trial 2**: floor work).
